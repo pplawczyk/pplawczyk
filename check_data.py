@@ -70,8 +70,8 @@ def check_if_date(date_string: str) -> bool:
 # Sprawdź czy wywołany argument jest o właściwej nazwie
 def check_arguments_name(arguments: str, name: str) -> bool:
     if name in arguments:
-        print(f"Checking: Passed: Arument name is: {name}.\n")
+        #print(f"Checking: Passed: Arument name is: {name}.\n")
         return True
     else:
-        print(f"Checking: Error. Wrong argument name: {name}.\n")
+        #print(f"Checking: Error. Wrong argument name: {name}.\n")
         return False

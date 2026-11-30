@@ -1,9 +1,11 @@
 import subprocess
+import logging
 from check_data import check_data_folder, check_data_file, check_arguments_no, check_arguments_name
 from flask import Flask, jsonify, request
 from receipts import get_receipt, get_receipts_list
 
-subprocess.run("cls", shell=True, check=True)
+
+#subprocess.run("cls", shell=True, check=True)
 print("Info: Program started.\n")
 
 check_data_folder()
@@ -15,6 +17,8 @@ webservice = Flask(__name__)
 webservice.json.ensure_ascii = False
 webservice.json.sort_keys = False
 webservice.json.compact = False
+logging.getLogger("werkzeug").setLevel(logging.ERROR)
+
 
 # Tutaj obsługuje endpoint /receipts
 @webservice.route("/receipts")
@@ -56,17 +60,18 @@ def receipts():
                     }), 200
         
         elif len(request.args) == 2:
+            subprocess.run("cls", shell=True, check=True)
             # dla wygody tworzę sobie zmienne, które przechowują wartości wywołania endpoint
             first_date = request.args[arguments[0]]
             second_date = request.args[arguments[1]]
             print(f"Info: Two called arguments are: {arguments[0]} = {first_date}, {arguments[1]} = {second_date}\n")
-            # teraz sprawdzę czy nazwy wywołanych argumentów są poprawne, tak by nie pomylić kolejności analizowanych dat     
-            if check_arguments_name(arguments[0], "date_from"):
-                
-                print("Checking: Passed. Called arguments are correct.\n")
-
+            # teraz sprawdzę czy nazwy wywołanych argumentów są poprawne     
             
-            # print(get_receipts_list(date_from , date_to))
+            if check_arguments_name(arguments[0], "date_from") and check_arguments_name(arguments[1], "date_to"):
+                 print("Checking: Passed. Called arguments are correct.\n")
+            else:
+                print("Checking: Error. Called first arguments are not correct.Exepected arguments were date_from and date_to.\n")
+            # # print(get_receipts_list(date_from , date_to))
         return jsonify({
         "status": "OK.",
         "kod": "2",
@@ -74,7 +79,7 @@ def receipts():
     }), 200
 
     else:
-        print("Kończę pracę bo wywołano niewłaściwe argumenty.")
+        print("Kończę pracę bo wywołano złą liczbę argumentów.")
         return jsonify({
         "status": "Błąd.",
         "kod": "3",
